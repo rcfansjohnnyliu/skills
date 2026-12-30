@@ -1,0 +1,4 @@
+interface:
+  display_name: "执行器参数离线辨识"
+  short_description: "从同步日志估计执行器时延与摩擦，检查可辨识性及独立轨迹误差"
+  default_prompt: "请使用 $actuator-log-identification 处理以下任务。用关节台架日志辨识时延与摩擦，检查更新后的模型能否预测另一段运动。"

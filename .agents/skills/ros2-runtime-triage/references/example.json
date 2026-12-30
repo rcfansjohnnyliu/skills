@@ -1,0 +1,29 @@
+{
+  "publisher": {
+    "domain": 0,
+    "topic": "/odom",
+    "type": "nav_msgs/msg/Odometry",
+    "clock": "sim",
+    "reliability": "reliable",
+    "durability": "volatile"
+  },
+  "subscriber": {
+    "domain": 0,
+    "topic": "/odom",
+    "type": "nav_msgs/msg/Odometry",
+    "clock": "sim",
+    "reliability": "reliable",
+    "durability": "volatile"
+  },
+  "tf": [
+    1,
+    4,
+    2
+  ],
+  "budget_ms": 5,
+  "cycles_ms": [
+    4,
+    4.5,
+    4.8
+  ]
+}

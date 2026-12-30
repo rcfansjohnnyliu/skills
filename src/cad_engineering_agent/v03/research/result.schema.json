@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M2 research evidence library asset",
+  "type": "object",
+  "required": ["kind", "product_name", "target_scope", "sources", "claims", "assessments", "conflicts", "unresolved"],
+  "properties": {
+    "kind": {"const": "research_evidence_library"},
+    "product_name": {"type": "string"}, "target_scope": {"type": ["object", "null"]},
+    "sources": {"type": "array", "items": {"type": "object", "required": ["id", "classification", "availability", "independence_group"]}},
+    "claims": {"type": "array", "items": {"type": "object", "required": ["id", "property", "source_ref", "scope", "normalized", "locator", "applicability"]}},
+    "assessments": {"type": "array", "items": {"type": "object", "required": ["property", "status", "claim_ids", "independence_groups"]}},
+    "conflicts": {"type": "array", "items": {"type": "object", "required": ["id", "property", "scope", "alternatives"]}},
+    "unresolved": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+[agent]
+name = "CAD Engineering Agent"
+version = "0.2.1"
+default_mode = "hybrid"
+default_target = "both"
+
+[skills]
+intake = "design-intake"
+mechanical = "mechanical-design-automation"
+reverse = "measured-reconstruction"
+part = "parametric-part-design"
+assembly = "assembly-layout"
+fusion = "fusion-native-build"
+solidworks = "solidworks-native-build"
+verification = "mechanical-verification"
+cad_comparison = "cad-geometry-validation"
+mesh_reconstruction = "mesh-to-cad"
+review = "review-and-delivery"

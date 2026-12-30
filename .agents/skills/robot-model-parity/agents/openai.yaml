@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨格式机器人模型核对"
+  short_description: "对照两份机器人资产，定位关节方向、质量属性及碰撞几何差异"
+  default_prompt: "请使用 $robot-model-parity 处理以下任务。把 SolidWorks 导出的 URDF 转成 MJCF 后，左右膝关节的方向和质量分布还对吗？"

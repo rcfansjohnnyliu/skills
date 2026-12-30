@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1",
+  "name": "Two-part placement fixture",
+  "units": "mm",
+  "parts": [
+    {
+      "id": "plate",
+      "profile": {"kind": "rectangle", "width": 60, "depth": 40},
+      "height": 8,
+      "holes": [{"center": [7, -4], "diameter": 8}]
+    },
+    {
+      "id": "spacer",
+      "profile": {"kind": "circle", "diameter": 12},
+      "height": 4,
+      "holes": [{"center": [0, 0], "diameter": 4}]
+    }
+  ],
+  "occurrences": [
+    {"id": "base", "part": "plate", "translation": [2, 5, 3], "rotation_deg": 31},
+    {"id": "spacer_left", "part": "spacer", "translation": [-45, 3, 6]},
+    {"id": "spacer_right", "part": "spacer", "translation": [47, -3, 9], "rotation_deg": -24}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cad-engineering-agent:image-module:0.3.0",
+  "$ref": "#/$defs/options",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"},
+    "asset_reference": {"type": "object", "properties": {"asset_id": {"$ref": "#/$defs/id"}}, "required": ["asset_id"], "additionalProperties": false},
+    "record_reference": {"type": "object", "properties": {"id": {"$ref": "#/$defs/id"}}, "required": ["id"], "additionalProperties": false},
+    "asset_input": {"oneOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/asset_reference"}]},
+    "vec2": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "point": {"type": "object", "properties": {"pixel_uv": {"$ref": "#/$defs/vec2"}, "xy_mm": {"$ref": "#/$defs/vec2"}}, "required": ["pixel_uv", "xy_mm"], "additionalProperties": false},
+    "anchor": {"oneOf": [
+      {"type": "object", "properties": {
+        "kind": {"const": "camera_baseline"}, "source_ref": {"$ref": "#/$defs/asset_input"},
+        "view_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 2, "maxItems": 2, "uniqueItems": true},
+        "distance_mm": {"type": "number", "exclusiveMinimum": 0}, "uncertainty_mm": {"type": "number", "minimum": 0}
+      }, "required": ["kind", "source_ref", "view_ids", "distance_mm", "uncertainty_mm"], "additionalProperties": false},
+      {"type": "object", "properties": {
+        "kind": {"const": "planar_homography"}, "source_ref": {"$ref": "#/$defs/asset_input"}, "view_id": {"$ref": "#/$defs/id"},
+        "fit_points": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 4, "maxItems": 100},
+        "check_points": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 1, "maxItems": 100}
+      }, "required": ["kind", "source_ref", "view_id", "fit_points", "check_points"], "additionalProperties": false}
+    ]},
+    "options": {
+      "type": "object",
+      "properties": {
+        "image_refs": {"type": "array", "items": {"$ref": "#/$defs/asset_input"}, "minItems": 1, "maxItems": 8},
+        "video_ref": {"$ref": "#/$defs/asset_input"},
+        "calibration_refs": {"type": "array", "items": {"$ref": "#/$defs/asset_input"}, "maxItems": 1},
+        "scale_anchors": {"type": "array", "items": {"$ref": "#/$defs/anchor"}, "maxItems": 2},
+        "feature_request": {"type": "array", "maxItems": 100, "items": {"type": "object", "properties": {
+          "id": {"$ref": "#/$defs/id"}, "kind": {"const": "segment"},
+          "endpoints": {"type": "array", "minItems": 2, "maxItems": 2, "items": {
+            "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/vec2"}
+          }}
+        }, "required": ["id", "kind", "endpoints"], "additionalProperties": false}},
+        "thresholds": {"type": "object", "properties": {
+          "max_image_side_px": {"type": "integer", "minimum": 128, "maximum": 4096},
+          "max_features": {"type": "integer", "minimum": 32, "maximum": 5000},
+          "maximum_reprojection_px": {"type": "number", "minimum": 0.05, "maximum": 10},
+          "minimum_parallax_deg": {"type": "number", "minimum": 0.05, "maximum": 30},
+          "minimum_matches": {"type": "integer", "minimum": 8, "maximum": 1000},
+          "max_video_samples": {"type": "integer", "minimum": 2, "maximum": 300},
+          "max_video_keyframes": {"type": "integer", "minimum": 2, "maximum": 8}
+        }, "additionalProperties": false},
+        "provenance": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "object", "properties": {
+          "uri": {"type": "string", "pattern": "^https?://"}, "independence_group": {"type": "string", "minLength": 1}
+        }, "additionalProperties": false}}
+      },
+      "oneOf": [{"required": ["image_refs"]}, {"required": ["video_ref"]}],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object", "properties": {
+        "camera_model_refs": {"type": "array", "items": {"$ref": "#/$defs/record_reference"}},
+        "keypoint_set_refs": {"type": "array", "items": {"$ref": "#/$defs/asset_reference"}},
+        "frame_refs": {"type": "array", "items": {"$ref": "#/$defs/record_reference"}},
+        "geometry_estimate_refs": {"type": "array", "items": {"$ref": "#/$defs/asset_reference"}},
+        "scale_state": {"enum": ["metric", "relative", "unknown"]},
+        "visibility_report_ref": {"$ref": "#/$defs/asset_reference"},
+        "uncertainty_refs": {"type": "array", "items": {"$ref": "#/$defs/record_reference"}}
+      },
+      "required": ["camera_model_refs", "keypoint_set_refs", "frame_refs", "geometry_estimate_refs", "scale_state", "visibility_report_ref", "uncertainty_refs"],
+      "additionalProperties": false
+    }
+  }
+}

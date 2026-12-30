@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M2 autonomous research options",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "product_name": {"$ref": "#/$defs/text"},
+    "identity": {"$ref": "#/$defs/scope"},
+    "research_questions": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "source_inputs": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/source"}},
+    "required_properties": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "provider_policy": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "allowed_hosts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+        "search_endpoint": {"type": "string", "pattern": "^https://"},
+        "search_kind": {"enum": ["bing_rss", "catalog_html"]},
+        "search_query_parameter": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"},
+        "max_search_results": {"type": "integer", "minimum": 1, "maximum": 20},
+        "max_followed_hits": {"type": "integer", "minimum": 0, "maximum": 20}
+      }
+    },
+    "citation_requirements": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"minimum_independence_groups": {"type": "integer", "minimum": 1, "maximum": 10}}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 512},
+    "scope": {
+      "type": "object", "additionalProperties": false, "required": ["part_number", "version"],
+      "properties": {"part_number": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"},
+                     "conditions": {"$ref": "#/$defs/text"}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "classification"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"},
+        "classification": {"enum": ["manufacturer", "catalogue", "distributor", "dataset_publisher", "independent_measurement", "mirror", "inference", "search_hit", "cad_portal", "other"]},
+        "scope": {"$ref": "#/$defs/scope"},
+        "source_revision": {"$ref": "#/$defs/text"},
+        "asset_ref": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "object", "additionalProperties": false,
+          "required": ["asset_id"], "properties": {"asset_id": {"$ref": "#/$defs/id"}}}]},
+        "url": {"type": "string", "pattern": "^https://", "maxLength": 4096},
+        "fragment": {"$ref": "#/$defs/text"}, "media_type": {"$ref": "#/$defs/text"},
+        "encoding": {"$ref": "#/$defs/text"}, "source_key": {"$ref": "#/$defs/text"},
+        "independence_group": {"$ref": "#/$defs/text"},
+        "derived_from": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "snapshot_basis": {"$ref": "#/$defs/text"}, "locator_only": {"type": "boolean"},
+        "unavailable_reason": {"$ref": "#/$defs/text"},
+        "claims": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/claim"}}
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "property", "value_type", "selector"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "property": {"$ref": "#/$defs/id"},
+        "value_type": {"enum": ["text", "number"]},
+        "unit": {"enum": ["mm", "cm", "m", "in", "µm", "kg", "g", "N", "kN", "deg", "1"]},
+        "decimal_separator": {"enum": [".", ","]},
+        "scope": {"$ref": "#/$defs/scope"}, "selector": {"$ref": "#/$defs/selector"}
+      },
+      "if": {"properties": {"value_type": {"const": "number"}}},
+      "then": {"required": ["unit"]}, "else": {"not": {"required": ["unit"]}}
+    },
+    "selector": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "prefix", "suffix"],
+         "properties": {"kind": {"const": "text_between"}, "prefix": {"$ref": "#/$defs/text"}, "suffix": {"$ref": "#/$defs/text"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "match_cell", "cell_index"],
+         "properties": {"kind": {"const": "table_cell"}, "match_cell": {"$ref": "#/$defs/text"},
+                        "cell_index": {"type": "integer", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "pointer"],
+         "properties": {"kind": {"const": "json_pointer"}, "pointer": {"type": "string", "pattern": "^/"}}}
+      ]
+    }
+  }
+}

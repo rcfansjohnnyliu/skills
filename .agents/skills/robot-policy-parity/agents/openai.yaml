@@ -1,0 +1,4 @@
+interface:
+  display_name: "训练与部署策略一致性检查"
+  short_description: "用同一段输入回放比对观测、推理结果与关节指令的首个分歧"
+  default_prompt: "请使用 $robot-policy-parity 处理以下任务。同一个四足策略在 Isaac Lab 正常，换到 MuJoCo 就偏航。先核对训练配置、ONNX 和 C++ 推理记录。"

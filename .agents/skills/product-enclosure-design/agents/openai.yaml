@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品级外壳与装配设计"
+  short_description: "从整机造型、壳体分件到定位紧固、接缝面差与拆装路径的设计和评审"
+  default_prompt: "请用 $product-enclosure-design 结合现有结构设计产品级外壳，说明分件、装配界面、外观接缝和维修路径，区分已知条件与设计提案。"

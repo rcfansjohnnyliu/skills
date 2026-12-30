@@ -1,0 +1,2394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cad-engineering-agent:mds:0.3.0",
+  "title": "Mechanical Design Schema 0.3.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/mds_revision"
+    },
+    {
+      "$ref": "#/$defs/module_result"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "pointer": {
+          "$ref": "#/$defs/pointer"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "asset_ref": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "asset_id"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "role": {
+          "enum": [
+            "source",
+            "native",
+            "mesh",
+            "graphics",
+            "readback",
+            "calibration",
+            "report",
+            "derived"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "media_type",
+        "relative_path",
+        "byte_length",
+        "sha256",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment_ref": {
+          "$ref": "#/$defs/asset_ref"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "host": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "enum": [
+            "fusion",
+            "solidworks"
+          ]
+        },
+        "release": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "product",
+        "release"
+      ],
+      "additionalProperties": false
+    },
+    "entity_locator": {
+      "type": "object",
+      "properties": {
+        "document_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor_kind": {
+          "enum": [
+            "named_feature",
+            "occurrence_path",
+            "persistent_token"
+          ]
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "document_scope",
+        "anchor_kind",
+        "anchor"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "observed_regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unobserved_regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "observed_regions",
+        "unobserved_regions"
+      ],
+      "additionalProperties": false
+    },
+    "unit": {
+      "enum": [
+        "mm",
+        "cm",
+        "m",
+        "in",
+        "rad",
+        "deg",
+        "px",
+        "relative",
+        "1",
+        "mm2",
+        "mm3"
+      ]
+    },
+    "vector_3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "matrix_3": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vector_3"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "coordinate_frame": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "coordinate_frame"
+        },
+        "parent_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "axes_convention": {
+          "enum": [
+            "right_handed_xyz",
+            "camera_optical"
+          ]
+        },
+        "length_unit": {
+          "enum": [
+            "mm",
+            "relative"
+          ]
+        },
+        "rotation_parent_from_child": {
+          "$ref": "#/$defs/matrix_3"
+        },
+        "translation_parent_from_child": {
+          "$ref": "#/$defs/vector_3"
+        },
+        "scale_state": {
+          "enum": [
+            "metric",
+            "relative"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "uncertainty_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "axes_convention",
+        "length_unit",
+        "rotation_parent_from_child",
+        "translation_parent_from_child",
+        "scale_state",
+        "evidence_refs",
+        "uncertainty_refs"
+      ],
+      "additionalProperties": false
+    },
+    "native_solid": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "native_solid"
+        },
+        "frame_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "host": {
+          "$ref": "#/$defs/host"
+        },
+        "entity_locator": {
+          "$ref": "#/$defs/entity_locator"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "readback_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "derived_from_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "build_mode": {
+          "enum": [
+            "parametric",
+            "imported"
+          ]
+        },
+        "verification_state": {
+          "enum": [
+            "unverified",
+            "reopened_verified",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "frame_ref",
+        "asset_ref",
+        "host",
+        "entity_locator",
+        "part_id",
+        "derived_from_refs",
+        "build_mode",
+        "verification_state"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification_state": {
+                "const": "reopened_verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "readback_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "native_surface": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "native_surface"
+        },
+        "frame_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "host": {
+          "$ref": "#/$defs/host"
+        },
+        "entity_locator": {
+          "$ref": "#/$defs/entity_locator"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "readback_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "derived_from_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "boundary_state": {
+          "enum": [
+            "open",
+            "closed_shell",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "frame_ref",
+        "asset_ref",
+        "host",
+        "entity_locator",
+        "part_id",
+        "derived_from_refs",
+        "boundary_state"
+      ],
+      "additionalProperties": false
+    },
+    "mesh_body": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "mesh_body"
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "format": {
+          "enum": [
+            "stl",
+            "ply",
+            "obj",
+            "glb",
+            "other"
+          ]
+        },
+        "frame_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "vertex_unit": {
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in",
+            "relative"
+          ]
+        },
+        "topology": {
+          "type": "object",
+          "properties": {
+            "component_count": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "const": "unknown"
+                }
+              ]
+            },
+            "watertight": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "orientable": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "self_intersection": {
+              "enum": [
+                true,
+                false,
+                "unknown"
+              ]
+            },
+            "face_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "component_count",
+            "watertight",
+            "orientable",
+            "self_intersection"
+          ],
+          "additionalProperties": false
+        },
+        "origin_kind": {
+          "enum": [
+            "scan",
+            "cad_export",
+            "derived",
+            "unknown"
+          ]
+        },
+        "derived_from_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "analysis_report_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "asset_ref",
+        "format",
+        "frame_ref",
+        "vertex_unit",
+        "topology",
+        "origin_kind",
+        "derived_from_refs"
+      ],
+      "additionalProperties": false
+    },
+    "graphics_body": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "graphics_body"
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "display_space": {
+          "enum": [
+            "view",
+            "pixel",
+            "object"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rendered_from_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "view_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "asset_ref",
+        "display_space",
+        "purpose",
+        "rendered_from_refs"
+      ],
+      "additionalProperties": false
+    },
+    "hybrid_geometry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "hybrid_geometry"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "representations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "role": {
+                "enum": [
+                  "primary_analysis",
+                  "candidate",
+                  "reference",
+                  "display"
+                ]
+              }
+            },
+            "required": [
+              "ref",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "active_analysis_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "selected_native_solid_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "coverage_state": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        },
+        "confidence_ref": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "part_id",
+        "representations",
+        "coverage_state"
+      ],
+      "additionalProperties": false
+    },
+    "surface_patch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "surface_patch"
+        },
+        "frame_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "model_kind": {
+          "enum": [
+            "plane",
+            "cylinder",
+            "cone",
+            "sampled"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "domain": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mesh_ref": {
+              "$ref": "#/$defs/reference"
+            },
+            "face_indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "fit": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sample_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "residuals": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "mm",
+                    "relative"
+                  ]
+                },
+                "rms": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p95": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "maximum": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "method",
+            "sample_count",
+            "residuals"
+          ],
+          "additionalProperties": false
+        },
+        "confidence_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "uncertainty_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "frame_ref",
+        "model_kind",
+        "parameters",
+        "domain",
+        "evidence_refs",
+        "fit",
+        "uncertainty_refs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "model_kind": {
+                "const": "plane"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "point": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "normal": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "point",
+                  "normal"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model_kind": {
+                "const": "cylinder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "axis_point": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "axis_direction": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "axial_interval": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "axis_point",
+                  "axis_direction",
+                  "axial_interval",
+                  "radius"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model_kind": {
+                "const": "cone"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "axis_point": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "axis_direction": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "axial_interval": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "half_angle_rad": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1.5707963267948966
+                  },
+                  "reference_radius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "axis_point",
+                  "axis_direction",
+                  "axial_interval",
+                  "half_angle_rad",
+                  "reference_radius"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model_kind": {
+                "const": "sampled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "camera_model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "camera_model"
+        },
+        "image_asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "image_size_px": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "calibration_state": {
+          "enum": [
+            "calibrated",
+            "provisional",
+            "unknown"
+          ]
+        },
+        "distortion_model": {
+          "enum": [
+            "none",
+            "brown5",
+            "unknown"
+          ]
+        },
+        "intrinsics_px": {
+          "type": "object",
+          "properties": {
+            "fx": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fy": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "fx",
+            "fy",
+            "cx",
+            "cy"
+          ],
+          "additionalProperties": false
+        },
+        "distortion_coefficients": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "camera_frame_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "pixel_transform_raw_to_observed": {
+          "$ref": "#/$defs/matrix_3"
+        },
+        "calibration_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "fit_metrics": {
+          "type": "object",
+          "properties": {
+            "rms_px": {
+              "type": "number",
+              "minimum": 0
+            },
+            "p95_px": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "rms_px"
+          ],
+          "additionalProperties": false
+        },
+        "uncertainty_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "image_asset_ref",
+        "image_size_px",
+        "calibration_state",
+        "distortion_model",
+        "uncertainty_refs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "calibration_state": {
+                "const": "calibrated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "intrinsics_px",
+              "calibration_ref"
+            ],
+            "properties": {
+              "distortion_model": {
+                "enum": [
+                  "none",
+                  "brown5"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "distortion_model": {
+                "const": "brown5"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "distortion_coefficients"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "distortion_coefficients"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "geometry_confidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "geometry_confidence"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "assessment": {
+          "enum": [
+            "supported",
+            "provisional",
+            "conflict",
+            "unknown"
+          ]
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "opposing_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "method": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "calibrated_score": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "meaning": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calibration_dataset_ref": {
+              "$ref": "#/$defs/asset_ref"
+            },
+            "calibration_method": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "meaning",
+            "calibration_dataset_ref",
+            "calibration_method"
+          ],
+          "additionalProperties": false
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject_ref",
+        "assessment",
+        "coverage",
+        "supporting_refs",
+        "opposing_refs",
+        "method",
+        "reasons"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "product_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conditions": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "evidence_locator": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "document_region"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "bbox": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "kind",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "image_region"
+            },
+            "image_ref": {
+              "$ref": "#/$defs/asset_ref"
+            },
+            "pixels": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "required": [
+            "kind",
+            "image_ref",
+            "pixels"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "mesh_selection"
+            },
+            "mesh_ref": {
+              "$ref": "#/$defs/reference"
+            },
+            "indices_ref": {
+              "$ref": "#/$defs/asset_ref"
+            }
+          },
+          "required": [
+            "kind",
+            "mesh_ref",
+            "indices_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "native_entity"
+            },
+            "artifact_sha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "entity_locator": {
+              "$ref": "#/$defs/entity_locator"
+            }
+          },
+          "required": [
+            "kind",
+            "artifact_sha256",
+            "entity_locator"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "url_locator"
+            },
+            "uri": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "fragment": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "uri"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "legacy_note"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "evidence_reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "evidence_reference"
+        },
+        "source_kind": {
+          "enum": [
+            "document",
+            "native_readback",
+            "mesh_observation",
+            "image_observation",
+            "user_measurement",
+            "inference",
+            "legacy"
+          ]
+        },
+        "source_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_ref"
+        },
+        "availability": {
+          "enum": [
+            "snapshot",
+            "locator_only",
+            "unavailable"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/evidence_locator"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "independence_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derived_from_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "relation": {
+                "enum": [
+                  "supports",
+                  "contradicts",
+                  "context"
+                ]
+              },
+              "scope": {
+                "$ref": "#/$defs/scope"
+              }
+            },
+            "required": [
+              "subject_ref",
+              "relation",
+              "scope"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "declared_status": {
+          "enum": [
+            "measured",
+            "nominal",
+            "estimated"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source_kind",
+        "source_key",
+        "availability",
+        "locator",
+        "independence_group",
+        "derived_from_refs",
+        "claims"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability": {
+                "const": "snapshot"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset_ref"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "asset_ref"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "parameter_uncertainty": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "parameter_uncertainty"
+        },
+        "subject_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 1
+        },
+        "component_units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          },
+          "minItems": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation": {
+          "enum": [
+            "interval",
+            "standard_deviation",
+            "covariance",
+            "expanded_interval",
+            "unknown"
+          ]
+        },
+        "estimate": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "values": {
+          "type": "object"
+        },
+        "coverage_probability": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "coverage_factor": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "independence_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject_refs",
+        "component_units",
+        "method",
+        "representation",
+        "evidence_refs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "interval"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "lower": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "upper": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "lower",
+                  "upper"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "expanded_interval"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "lower": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "upper": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "required": [
+                  "lower",
+                  "upper"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "standard_deviation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "sigma": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "required": [
+                  "sigma"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "covariance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ],
+            "properties": {
+              "values": {
+                "type": "object",
+                "properties": {
+                  "matrix": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "matrix"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "values"
+                  ]
+                },
+                {
+                  "required": [
+                    "coverage_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "coverage_factor"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "record": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hybrid_geometry"
+        },
+        {
+          "$ref": "#/$defs/native_solid"
+        },
+        {
+          "$ref": "#/$defs/native_surface"
+        },
+        {
+          "$ref": "#/$defs/mesh_body"
+        },
+        {
+          "$ref": "#/$defs/graphics_body"
+        },
+        {
+          "$ref": "#/$defs/surface_patch"
+        },
+        {
+          "$ref": "#/$defs/coordinate_frame"
+        },
+        {
+          "$ref": "#/$defs/camera_model"
+        },
+        {
+          "$ref": "#/$defs/geometry_confidence"
+        },
+        {
+          "$ref": "#/$defs/evidence_reference"
+        },
+        {
+          "$ref": "#/$defs/parameter_uncertainty"
+        }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "$ref": "#/$defs/pointer"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "state": {
+          "enum": [
+            "known",
+            "unknown",
+            "derived"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "uncertainty_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "expression": {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "add",
+                "subtract",
+                "multiply",
+                "divide"
+              ]
+            },
+            "operands": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "op",
+            "operands"
+          ],
+          "additionalProperties": false
+        },
+        "declared_origin": {
+          "enum": [
+            "user",
+            "reference",
+            "legacy",
+            "inferred"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "part_id",
+        "path",
+        "unit",
+        "state",
+        "depends_on",
+        "evidence_refs",
+        "uncertainty_refs"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            },
+            "not": {
+              "required": [
+                "expression"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "derived"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expression"
+            ],
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "not": {
+              "required": [
+                "expression"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "part_id": {
+          "$ref": "#/$defs/id"
+        },
+        "feature_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "parameter_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "part_id",
+        "feature_kind",
+        "depends_on",
+        "parameter_ids"
+      ],
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parameter_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "minItems": 2
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "unresolved",
+            "resolved"
+          ]
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "parameter_ref",
+        "evidence_refs",
+        "reason",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resolution"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "resolution"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "frame_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "geometry_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "legacy_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "frame_ref"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "occurrences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "part_id": {
+                "$ref": "#/$defs/id"
+              },
+              "frame_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "legacy_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "part_id",
+              "frame_ref"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/feature"
+          }
+        },
+        "evidence_conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conflict"
+          }
+        },
+        "tolerances": {
+          "type": "object",
+          "properties": {
+            "linear_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "angular_rad": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "linear_mm",
+            "angular_rad"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name",
+        "parts",
+        "occurrences",
+        "parameters",
+        "features",
+        "evidence_conflicts"
+      ],
+      "additionalProperties": false
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "source_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "migrator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disposition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/pointer"
+              },
+              "status": {
+                "enum": [
+                  "exact",
+                  "assumed",
+                  "lossy",
+                  "unmapped"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path",
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "source_mds": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "source_version",
+        "source_digest",
+        "migrator_version",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "mds_revision": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.3.0"
+        },
+        "kind": {
+          "const": "mds_revision"
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true
+        },
+        "bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/id"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "lineage": {
+          "$ref": "#/$defs/lineage"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "producer",
+        "assets",
+        "records",
+        "dependencies",
+        "revision_id",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "module_result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.3.0"
+        },
+        "kind": {
+          "const": "module_result"
+        },
+        "producer": {
+          "$ref": "#/$defs/producer",
+          "required": [
+            "environment_ref"
+          ]
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/record"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true
+        },
+        "bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "contract_version": {
+          "const": "0.3.0"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "module": {
+          "enum": [
+            "research",
+            "mesh",
+            "image"
+          ]
+        },
+        "request_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "blocked",
+            "failed"
+          ]
+        },
+        "output": {
+          "type": "object"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        },
+        "validation_ref": {
+          "$ref": "#/$defs/asset_ref"
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "producer",
+        "assets",
+        "records",
+        "dependencies",
+        "contract_version",
+        "request_id",
+        "module",
+        "request_digest",
+        "bundle_sha256",
+        "status",
+        "output",
+        "diagnostics",
+        "validation_ref"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

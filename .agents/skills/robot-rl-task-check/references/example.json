@@ -1,0 +1,102 @@
+{
+  "envs": [
+    "a",
+    "b"
+  ],
+  "reset": [
+    "a"
+  ],
+  "widths": {
+    "obs": 3,
+    "action": 2,
+    "history": 2
+  },
+  "atol": 1e-06,
+  "action_abs_max": 1,
+  "reset_history": [
+    0,
+    0
+  ],
+  "pre": {
+    "a": [
+      0.2,
+      0.1
+    ],
+    "b": [
+      0.3,
+      -0.2
+    ]
+  },
+  "post": {
+    "a": [
+      0,
+      0
+    ],
+    "b": [
+      0.3,
+      -0.2
+    ]
+  },
+  "samples": {
+    "a": {
+      "zero": {
+        "obs": [
+          0.3,
+          -0.4,
+          0
+        ],
+        "action": [
+          0,
+          0
+        ],
+        "reward": 1,
+        "terminated": false,
+        "truncated": false
+      },
+      "probe": {
+        "obs": [
+          0.3,
+          -0.4,
+          0
+        ],
+        "action": [
+          0.1,
+          -0.05
+        ],
+        "reward": 1,
+        "terminated": false,
+        "truncated": false
+      }
+    },
+    "b": {
+      "zero": {
+        "obs": [
+          0.3,
+          -0.4,
+          0
+        ],
+        "action": [
+          0,
+          0
+        ],
+        "reward": 1,
+        "terminated": false,
+        "truncated": false
+      },
+      "probe": {
+        "obs": [
+          0.3,
+          -0.4,
+          0
+        ],
+        "action": [
+          0.1,
+          -0.05
+        ],
+        "reward": 1,
+        "terminated": false,
+        "truncated": false
+      }
+    }
+  }
+}

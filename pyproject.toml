@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cad-engineering-agent"
+version = "0.2.1"
+description = "A reviewable mechanical design workflow for Autodesk Fusion and SOLIDWORKS"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+reconstruction = ["open3d==0.19.0", "numpy>=1.24,<3"]
+
+[project.scripts]
+cad-agent = "cad_engineering_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cad_engineering_agent = ["agent.toml", "mds.schema.json", "adapters/*.manifest", "adapters/*.cs",
+    "v03/hosts/*.cs", "v03/hosts/*.manifest", "v03/schemas/*.json", "v03/research/*.schema.json"]

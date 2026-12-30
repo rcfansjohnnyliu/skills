@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械设计与自动化"
+  short_description: "从机器人动作与载荷推导关节选型，兼顾公差、样机验证和量产成本"
+  default_prompt: "用 $mechanical-design-automation 从工况拆解这个机构，给出总体布局、关键参数、首个可动样机方案和可测的验收条件。"

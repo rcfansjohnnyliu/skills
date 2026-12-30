@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械 CAD 建模流程"
+  short_description: "从总装布局到零件、干涉检查、工程图和样机验收的机械建模流程"
+  default_prompt: "使用 $mechanical-cad-workflow，根据项目工况和已有资料确定建模路径，从总装布局派生零件，按交付范围核对干涉、工程图和样机试验记录。"

@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "CAD Engineering Agent",
+  "description": {"": "Build an editable native Fusion archive from an MDS V0.1 job."},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

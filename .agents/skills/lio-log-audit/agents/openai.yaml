@@ -1,0 +1,4 @@
+interface:
+  display_name: "激光雷达与 IMU 数据核对"
+  short_description: "对齐点云扫描与惯导时间，分辨时移、外参及去畸变问题的证据"
+  default_prompt: "请使用 $lio-log-audit 处理以下任务。转弯时点云双影，看看时间戳、外参还是去畸变出了问题。"

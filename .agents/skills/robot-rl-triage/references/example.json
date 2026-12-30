@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "evaluation": "flat-v1",
+    "rows": [
+      {
+        "step": 0,
+        "reward": 1,
+        "tracking_error": 0.5
+      },
+      {
+        "step": 500,
+        "reward": 2,
+        "tracking_error": 0.3
+      }
+    ]
+  },
+  "candidate": {
+    "evaluation": "flat-v1",
+    "rows": [
+      {
+        "step": 0,
+        "reward": 1,
+        "tracking_error": 0.5
+      },
+      {
+        "step": 500,
+        "reward": 3,
+        "tracking_error": 0.25
+      }
+    ]
+  }
+}

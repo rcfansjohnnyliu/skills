@@ -1,0 +1,4 @@
+interface:
+  display_name: "足式步态与接触时序复核"
+  short_description: "逐腿比对计划与实测接触事件，定位时序异常、通道混淆和滑移"
+  default_prompt: "请使用 $legged-contact-review 处理以下任务。四足从慢走切换到小跑时出现拖脚，帮我对照接触计划和传感器日志。"

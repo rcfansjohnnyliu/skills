@@ -1,0 +1,27 @@
+{
+  "stages": [
+    {
+      "stage": "approach",
+      "frame": true,
+      "start_bounds": true,
+      "ik": true,
+      "goal_bounds": true,
+      "collision_free": true,
+      "path": true,
+      "timing": true
+    },
+    {
+      "stage": "lift",
+      "attached": [
+        "part"
+      ],
+      "frame": true,
+      "start_bounds": true,
+      "ik": true,
+      "goal_bounds": true,
+      "collision_free": true,
+      "path": true,
+      "timing": true
+    }
+  ]
+}

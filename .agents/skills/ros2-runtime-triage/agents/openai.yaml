@@ -1,0 +1,4 @@
+interface:
+  display_name: "ROS 2 通信与时序排障"
+  short_description: "沿话题端点、服务质量、时钟和回调逐层定位 ROS 2 故障"
+  default_prompt: "请使用 $ros2-runtime-triage 处理以下任务。节点都在，订阅端却拿不到消息，还偶发 TF 超时，帮我找最先异常的环节。"

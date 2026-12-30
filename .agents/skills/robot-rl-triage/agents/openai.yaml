@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人强化学习训练诊断"
+  short_description: "用任务指标、分项奖励和策略统计定位训练异常并设计最小对照"
+  default_prompt: "请使用 $robot-rl-triage 处理以下任务。四足训练的总奖励一直上涨，速度跟踪却变差了。结合这两次训练的日志，下一轮只改什么？"

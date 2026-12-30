@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械臂规划失败定位"
+  short_description: "复核机械臂任务各阶段的逆解、碰撞、附着状态、路径与时间参数化"
+  default_prompt: "请使用 $moveit-plan-triage 处理以下任务。MoveIt 2 能到预抓取位，附着工件后抬不起来，定位失败阶段。"
