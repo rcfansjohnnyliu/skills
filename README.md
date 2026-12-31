@@ -1,4 +1,4 @@
-# Skills
+# <a href="https://rcfansjohnnyliu.github.io/"><img src=".github/04c.png" width="34" height="34" alt="Zheng Liu" align="center"></a> Skills
 
 从手头的任务出发，找到能用的技能。**[打开分类目录](https://rcfansjohnnyliu.github.io/catalog.html)** · [个人作品](https://rcfansjohnnyliu.github.io/skills.html) · [English](https://rcfansjohnnyliu.github.io/skills-en.html)
 
