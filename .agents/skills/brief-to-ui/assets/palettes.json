@@ -1,0 +1,50 @@
+{
+  "white": {
+    "label": "瓷白",
+    "background": "#f8fafc",
+    "panel": "#e9eef4",
+    "text": "#131d2c",
+    "secondary": "#394e64",
+    "divider": "#bcc9d6",
+    "accent": "#035ace",
+    "success": "#007247",
+    "warning": "#a43600",
+    "error": "#b32032"
+  },
+  "sand": {
+    "label": "暖砂",
+    "background": "#f5efe1",
+    "panel": "#e9e1cf",
+    "text": "#302c25",
+    "secondary": "#564c3d",
+    "divider": "#c9bea5",
+    "accent": "#a43b18",
+    "success": "#11663f",
+    "warning": "#95280a",
+    "error": "#9a1832"
+  },
+  "sea": {
+    "label": "深海",
+    "background": "#0b2637",
+    "panel": "#123448",
+    "text": "#f3fbff",
+    "secondary": "#c0d9e6",
+    "divider": "#36596d",
+    "accent": "#55d6e3",
+    "success": "#74edb3",
+    "warning": "#ffba64",
+    "error": "#ff9096"
+  },
+  "graphite": {
+    "label": "石墨",
+    "background": "#0a0c0e",
+    "panel": "#111315",
+    "text": "#f3f4f6",
+    "secondary": "#b9bec4",
+    "divider": "#383b3e",
+    "accent": "#ff893e",
+    "success": "#73dfa7",
+    "warning": "#ffb34d",
+    "error": "#ff878e"
+  }
+}

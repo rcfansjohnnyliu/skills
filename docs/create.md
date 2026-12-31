@@ -4,7 +4,7 @@
 
 从一段故事、一张参考图或一份设计稿出发，选择要交付的文字、页面、图像、音效或角色素材。
 
-**14 项**　 [按关键词查找](https://rcfansjohnnyliu.github.io/catalog.html#create)　·　[同一个悬念的两种开场](../.agents/skills/original-story-studio/README.md)
+**15 项**　 [按关键词查找](https://rcfansjohnnyliu.github.io/catalog.html#create)　·　[同一个悬念的两种开场](../.agents/skills/original-story-studio/README.md)
 
 [![同一个悬念的两种开场](../docs/examples/original-story-studio.svg)](../.agents/skills/original-story-studio/README.md)
 
@@ -21,6 +21,7 @@
 
 | 想做什么 | 可以得到什么 | 类型 |
 | --- | --- | --- |
+| [简绘 UI · 用一句话设计轮足机器人手机地面站](../.agents/skills/brief-to-ui/README.md) | 支持双摇杆、姿态切换和关节读数的手机控制原型 | 自建技能 |
 | [为产品选一套字体、配色和控件样式](../guides/create/guide-ui-ux-pro-max/README.md) | 界面规范与状态示例 | 第三方指南 |
 | [搭建一个可预览的展示网站](../guides/create/guide-sites-sites/README.md) | 站点预览 | 第三方指南 |
 | [保留原内容，给已有网站换版式](../guides/create/guide-sites-sites-remix/README.md) | 新站点预览 | 第三方指南 |

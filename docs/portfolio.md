@@ -6,7 +6,7 @@
 
 [在个人主页按任务搜索](https://rcfansjohnnyliu.github.io/library.html) · [English portfolio](https://rcfansjohnnyliu.github.io/library-en.html)
 
-## 26 项自建技能
+## 27 项自建技能
 
 从工作中整理出的步骤、检查表和离线脚本。
 
@@ -50,6 +50,7 @@
 | 想做什么 | 可以得到什么 | 类型 |
 | --- | --- | --- |
 | [把一个悬念写成短篇和有声开场](../.agents/skills/original-story-studio/README.md) | 短篇开篇、有声试读稿与线索揭晓时间对照 | 自建技能 |
+| [简绘 UI · 用一句话设计轮足机器人手机地面站](../.agents/skills/brief-to-ui/README.md) | 支持双摇杆、姿态切换和关节读数的手机控制原型 | 自建技能 |
 
 ## 6 项个人扩展
 

@@ -32,4 +32,4 @@
 
 ---
 
-[← 返回写作与设计](../../../docs/create.md)　·　[为产品选一套字体、配色和控件样式](../../../guides/create/guide-ui-ux-pro-max/README.md) · [保留原内容，给已有网站换版式](../../../guides/create/guide-sites-sites-remix/README.md)
+[← 返回写作与设计](../../../docs/create.md)　·　[简绘 UI · 用一句话设计轮足机器人手机地面站](../../../.agents/skills/brief-to-ui/README.md) · [为产品选一套字体、配色和控件样式](../../../guides/create/guide-ui-ux-pro-max/README.md)

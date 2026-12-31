@@ -2,11 +2,19 @@
 
 做一台轮腿机器人，要看懂零件图、选对关节电机、检查电路板，还要从日志里找到动作异常的原因。我把这些反复用到的步骤、检查表和脚本整理成了 AI 技能，也收录了科研、写作和软件开发中常用的工具指南。
 
-这里有我自建的 **26 项技能**、二次开发的 **6 项扩展**，以及 **151 份第三方工具指南**。技能可以放进 Codex、Claude Code 等助手的项目目录。第三方指南提供使用方法和原工具入口，实际操作仍需要对应软件或服务。
+这里有我自建的 **27 项技能**、二次开发的 **6 项扩展**，以及 **151 份第三方工具指南**。技能可以放进 Codex、Claude Code 等助手的项目目录。第三方指南提供使用方法和原工具入口，实际操作仍需要对应软件或服务。
 
-[浏览个人作品](docs/portfolio.md)　·　[搜索全部 183 项](https://rcfansjohnnyliu.github.io/catalog.html)　·　[安装与试用](docs/start.md)　·　[English](https://rcfansjohnnyliu.github.io/workflows-en.html)
+[浏览个人作品](docs/portfolio.md)　·　[搜索全部 184 项](https://rcfansjohnnyliu.github.io/catalog.html)　·　[安装与试用](docs/start.md)　·　[English](https://rcfansjohnnyliu.github.io/workflows-en.html)
 
-## 先看四个例子
+## 简绘 UI · 轮足机器人手机地面站
+
+给轮足机器人做手机控制时，我想边转弯边看清两条腿的变化。我把这次设计中选视角、排读数和验证双指操作的方法，整理成了 `brief-to-ui`。
+
+[![简绘 UI 手机地面站操控页与状态页](docs/media/brief-to-ui.png)](https://rcfansjohnnyliu.github.io/demos/brief-to-ui/)
+
+[试用双摇杆](https://rcfansjohnnyliu.github.io/demos/brief-to-ui/)　·　[查看技能与案例](.agents/skills/brief-to-ui/README.md)　·　[下载技能](https://rcfansjohnnyliu.github.io/library.html#brief-to-ui)　·　[离线演示](docs/examples/brief-to-ui-demo.zip)
+
+## 再看四个例子
 
 点图可以打开个人主页上的交互演示，点标题可以留在 GitHub 查看步骤和示例数据。
 
@@ -26,7 +34,7 @@
 | [PCB 与电子](docs/pcb.md) | 查数据手册、核对封装和贴片清单、检查走线间距 | 17 |
 | [机器人与控制](docs/robot.md) | 算电机余量、排查消息延迟、对照仿真与实机动作 | 16 |
 | [科研与论文](docs/research.md) | 检索文献、设计对照、核对论文数字、准备审稿回复 | 36 |
-| [写作与设计](docs/create.md) | 把故事改成试读稿、制作海报、设计可操作页面 | 14 |
+| [写作与设计](docs/create.md) | 把故事改成试读稿、制作海报、设计可操作页面 | 15 |
 | [文档与办公](docs/office.md) | 提取 PDF 表格、制作工作簿、整理报告与团队资料 | 34 |
 | [软件开发](docs/dev.md) | 梳理需求、复现故障、检查代码与发布流程 | 30 |
 | [资料与 AI 工具](docs/tools.md) | 追溯资料出处、比较插件、把重复工作做成新技能 | 12 |

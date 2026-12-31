@@ -1,0 +1,4 @@
+interface:
+  display_name: "简绘 UI · Brief to UI"
+  short_description: "用一句需求设计可交互的软件界面，适配桌面、手机和设备屏幕"
+  default_prompt: "用 $brief-to-ui 给轮足机器人做一个手机控制界面，让我能一边操控一边看清双腿的动作。"

@@ -24,7 +24,9 @@ CAT = WEB + 'catalog.html'
 LOCO = 'https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff'
 LABELS = dict(self='自建技能', extension='个人扩展', external='第三方指南')
 LIVE = {'parametric-part-design':'cad', 'joint-actuator-sizing':'robot',
-        'kicad':'pcb', 'scientific-literature-research':'research'}
+        'kicad':'pcb', 'scientific-literature-research':'research',
+        'brief-to-ui':'brief-to-ui'}
+MOBILE = WEB+'demos/brief-to-ui/'
 HIGHLIGHTS = {
     'mechanical': ('parametric-part-design','改一块电机安装板', '从照片或图纸取尺寸，建立能继续编辑的零件，再检查装配干涉、导出偏差和交付文件。'),
     'pcb': ('kicad','打板前找出走线间距问题', '按工作阶段选工具。设计前查器件，布局时核对电路与结构，送厂前比对物料、坐标和生产文件。这里提供第三方工具的使用指南。'),
@@ -132,6 +134,7 @@ def illustration(r):
     return svg
 
 DELIVER = {
+    'brief-to-ui':'支持双摇杆、姿态切换和关节读数的手机控制原型',
     'image-to-cad':'照片标尺、估计孔距、误差来源与补拍建议',
     'mesh-to-cad':'拟合几何、误差记录与待补测特征表',
     'measured-reconstruction':'按基准整理的尺寸证据表与尺寸链疑点',
@@ -196,7 +199,12 @@ def article(r, items, area):
     alt = f"{c['label_a']} {c['value_a']}，{c['label_b']} {c['value_b']}。{c['result']}。"
     live = LIVE.get(sid)
     a.append('## '+(c['result'] if live else '样例运行结果' if local else '示例结果'))
-    if live:
+    if live=='brief-to-ui':
+        a.append(f'[打开手机地面站]({MOBILE}) · [下载离线演示](../../../docs/examples/brief-to-ui-demo.zip) · [查看演示代码](https://github.com/rcfansjohnnyliu/rcfansjohnnyliu.github.io/tree/main/demos/brief-to-ui)')
+        a.append(f'[![左图为双摇杆操控，右图为正视下的关节读数](../../../docs/media/brief-to-ui.jpg)]({MOBILE})')
+        a.append('我把车速、机身高度和转向放在双摇杆上方。点机身可以切换正视和前斜视，点月亮可以切换外观。左摇杆控制升降和转向，右摇杆控制前后和侧倾。电脑上可以使用 WASD、方向键和空格键。')
+        a.append('解压离线演示后打开 `index.html`。在线与离线演示均用模拟读数和预渲染的外观图表示姿态，不向实车发送指令。')
+    elif live:
         desc = {
             'cad':'把 80 mm 安装板加宽到 100 mm，横向孔距变为 84 mm',
             'robot':'在机器人演示中加重 20%，第二个工况超出连续扭矩上限 0.089 N·m',
@@ -318,7 +326,11 @@ def homepage(areas,items):
          '做一台轮腿机器人，要看懂零件图、选对关节电机、检查电路板，还要从日志里找到动作异常的原因。我把这些反复用到的步骤、检查表和脚本整理成了 AI 技能，也收录了科研、写作和软件开发中常用的工具指南。',
          f"这里有我自建的 **{counts['self']} 项技能**、二次开发的 **{counts['extension']} 项扩展**，以及 **{counts['external']} 份第三方工具指南**。技能可以放进 Codex、Claude Code 等助手的项目目录。第三方指南提供使用方法和原工具入口，实际操作仍需要对应软件或服务。",
          f"[浏览个人作品](docs/portfolio.md)　·　[搜索全部 {len(items)} 项]({CAT})　·　[安装与试用](docs/start.md)　·　[English]({WEB}workflows-en.html)",
-         '## 先看四个例子',
+         '## 简绘 UI · 轮足机器人手机地面站',
+         '给轮足机器人做手机控制时，我想边转弯边看清两条腿的变化。我把这次设计中选视角、排读数和验证双指操作的方法，整理成了 `brief-to-ui`。',
+         f'[![简绘 UI 手机地面站操控页与状态页](docs/media/brief-to-ui.png)]({MOBILE})',
+         f'[试用双摇杆]({MOBILE})　·　[查看技能与案例](.agents/skills/brief-to-ui/README.md)　·　[下载技能]({WEB}library.html#brief-to-ui)　·　[离线演示](docs/examples/brief-to-ui-demo.zip)',
+         '## 再看四个例子',
          '点图可以打开个人主页上的交互演示，点标题可以留在 GitHub 查看步骤和示例数据。']
     pairs = [('机械设计 · 改板宽，孔距怎么变？','机器人 · 加重后电机会过载吗？'),
              ('PCB · 两条线挨得太近了吗？','科研 · 两次实验可以直接比吗？')]

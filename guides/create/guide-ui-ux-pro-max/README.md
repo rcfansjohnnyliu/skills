@@ -34,4 +34,4 @@
 
 ---
 
-[← 返回写作与设计](../../../docs/create.md)　·　[搭建一个可预览的展示网站](../../../guides/create/guide-sites-sites/README.md) · [保留原内容，给已有网站换版式](../../../guides/create/guide-sites-sites-remix/README.md)
+[← 返回写作与设计](../../../docs/create.md)　·　[简绘 UI · 用一句话设计轮足机器人手机地面站](../../../.agents/skills/brief-to-ui/README.md) · [搭建一个可预览的展示网站](../../../guides/create/guide-sites-sites/README.md)
