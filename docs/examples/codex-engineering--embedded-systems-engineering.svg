@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 306" width="1000" height="306" role="img" aria-label="控制任务周期 2 ms，一次日志写入 5 ms。同步写入可能拖慢控制。">
+<title>控制任务周期 2 ms，一次日志写入 5 ms。同步写入可能拖慢控制。</title>
+<defs><linearGradient id="bg" x2="1" y2="0.3"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#e8f2ff"/></linearGradient></defs>
+<rect x="1" y="1" width="998" height="304" rx="22" fill="url(#bg)" stroke="#d9e5f5"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<path d="M3 3h18v18H3zM3 8h5v5h5v8M12 3v5h4M21 16h-4v-4M10 16v5" transform="translate(39 24) scale(1.23)" fill="none" stroke="#154ed9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="48" text-anchor="start" font-size="23" font-weight="600" fill="#154ed9">嵌入式系统架构</text>
+<text x="957" y="47" text-anchor="end" font-size="21" font-weight="500" fill="#4a607d">示例</text>
+<path stroke="#d0ddeb" d="M42 218H958"/>
+<text x="43" y="110" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">控制任务周期</text>
+<rect x="315" y="91" width="401" height="20" rx="8" fill="#dce6f4"/>
+<rect x="315" y="91" width="160.40" height="20" rx="8" fill="#6982a8"/>
+<text x="956" y="111" text-anchor="end" font-size="30" font-weight="650" fill="#6982a8">2 ms</text>
+<text x="43" y="175" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">一次日志写入</text>
+<rect x="315" y="156" width="401" height="20" rx="8" fill="#dce6f4"/>
+<rect x="315" y="156" width="401.00" height="20" rx="8" fill="#154ed9"/>
+<text x="956" y="176" text-anchor="end" font-size="30" font-weight="650" fill="#154ed9">5 ms</text>
+<text x="43" y="272" text-anchor="start" font-size="29" font-weight="650" fill="#142d55">同步写入可能拖慢控制</text>
+</g></svg>

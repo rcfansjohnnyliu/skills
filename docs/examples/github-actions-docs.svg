@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 306" width="1000" height="306" role="img" aria-label="触发事件 提交变更，路径条件 仅文档目录。先判断这次变更是否命中过滤规则。">
+<title>触发事件 提交变更，路径条件 仅文档目录。先判断这次变更是否命中过滤规则。</title>
+<defs><linearGradient id="bg" x2="1" y2="0.3"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#e8f2ff"/></linearGradient></defs>
+<rect x="1" y="1" width="998" height="304" rx="22" fill="url(#bg)" stroke="#d9e5f5"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18" transform="translate(39 24) scale(1.23)" fill="none" stroke="#154ed9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="48" text-anchor="start" font-size="23" font-weight="600" fill="#154ed9">查 GitHub Actions 用法</text>
+<text x="957" y="47" text-anchor="end" font-size="21" font-weight="500" fill="#4a607d">示例</text>
+<path stroke="#d0ddeb" d="M42 218H958"/>
+<path d="M500 82V187" stroke="#c7d6eb" stroke-width="2"/>
+<text x="44" y="111" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">触发事件</text>
+<text x="44" y="171" text-anchor="start" font-size="37" font-weight="650" fill="#203653">提交变更</text>
+<text x="543" y="111" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">路径条件</text>
+<text x="543" y="171" text-anchor="start" font-size="37" font-weight="650" fill="#154ed9">仅文档目录</text>
+<text x="43" y="272" text-anchor="start" font-size="29" font-weight="650" fill="#142d55">先判断这次变更是否命中过滤规则</text>
+</g></svg>

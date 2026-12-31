@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 306" width="1000" height="306" role="img" aria-label="孔位允许偏差 0.05 mm，H3 的中心偏移 0.12 mm。未计划修改的 H3 也移动了。">
+<title>孔位允许偏差 0.05 mm，H3 的中心偏移 0.12 mm。未计划修改的 H3 也移动了。</title>
+<defs><linearGradient id="bg" x2="1" y2="0.3"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#e8f2ff"/></linearGradient></defs>
+<rect x="1" y="1" width="998" height="304" rx="22" fill="url(#bg)" stroke="#d9e5f5"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5v4" transform="translate(39 24) scale(1.23)" fill="none" stroke="#154ed9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="48" text-anchor="start" font-size="23" font-weight="600" fill="#154ed9">关键特征逐项验收</text>
+<text x="957" y="47" text-anchor="end" font-size="21" font-weight="500" fill="#4a607d">示例</text>
+<path stroke="#d0ddeb" d="M42 218H958"/>
+<text x="43" y="110" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">孔位允许偏差</text>
+<rect x="315" y="91" width="401" height="20" rx="8" fill="#dce6f4"/>
+<rect x="315" y="91" width="167.08" height="20" rx="8" fill="#6982a8"/>
+<text x="956" y="111" text-anchor="end" font-size="30" font-weight="650" fill="#6982a8">0.05 mm</text>
+<text x="43" y="175" text-anchor="start" font-size="24" font-weight="500" fill="#4a607d">H3 的中心偏移</text>
+<rect x="315" y="156" width="401" height="20" rx="8" fill="#dce6f4"/>
+<rect x="315" y="156" width="401.00" height="20" rx="8" fill="#154ed9"/>
+<text x="956" y="176" text-anchor="end" font-size="30" font-weight="650" fill="#154ed9">0.12 mm</text>
+<text x="43" y="272" text-anchor="start" font-size="29" font-weight="650" fill="#142d55">未计划修改的 H3 也移动了</text>
+</g></svg>

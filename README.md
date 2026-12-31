@@ -1,38 +1,46 @@
-# <a href="https://rcfansjohnnyliu.github.io/"><img src=".github/04c.png" width="34" height="34" alt="Zheng Liu" align="center"></a> Skills
+[![Zheng Liu 的 AI 工作流](docs/media/cover.png)](https://rcfansjohnnyliu.github.io/workflows.html)
 
-从手头的任务出发，找到能用的技能。**[打开分类目录](https://rcfansjohnnyliu.github.io/catalog.html)** · [个人作品](https://rcfansjohnnyliu.github.io/skills.html) · [English](https://rcfansjohnnyliu.github.io/skills-en.html)
+做一台轮腿机器人，要看懂零件图、选对关节电机、检查电路板，还要从日志里找到动作异常的原因。我把这些反复用到的步骤、检查表和脚本整理成了 AI 技能，也收录了科研、写作和软件开发中常用的工具指南。
 
-| 我想做什么 | 从这里开始 |
-|---|---|
-| [机械与 CAD](https://rcfansjohnnyliu.github.io/catalog.html#mechanical) | [从照片估算孔距](https://rcfansjohnnyliu.github.io/skills.html#image-to-cad) · [检查装配干涉](https://rcfansjohnnyliu.github.io/skills.html#assembly-layout) |
-| [PCB 与电子](https://rcfansjohnnyliu.github.io/catalog.html#pcb) | [比较元件价格](https://rcfansjohnnyliu.github.io/catalog.html#pcb/parts) · [核对打板与贴片资料](https://rcfansjohnnyliu.github.io/catalog.html#pcb/fab) |
-| [机器人与控制](https://rcfansjohnnyliu.github.io/catalog.html#robot) | [选关节电机](https://rcfansjohnnyliu.github.io/skills.html#joint-actuator-sizing) · [排查动作延迟](https://rcfansjohnnyliu.github.io/skills.html#actuator-log-identification) |
-| [科研与论文](https://rcfansjohnnyliu.github.io/catalog.html#research) | [找文献](https://rcfansjohnnyliu.github.io/catalog.html#research/sources) · [准备返修](https://rcfansjohnnyliu.github.io/catalog.html#research/submit) |
-| [写作与设计](https://rcfansjohnnyliu.github.io/catalog.html#create) | [写短篇](https://rcfansjohnnyliu.github.io/skills.html#original-story-studio) · [做海报](https://rcfansjohnnyliu.github.io/catalog.html#create/content) |
-| [文档与办公](https://rcfansjohnnyliu.github.io/catalog.html#office) | [提取 PDF 表格](https://rcfansjohnnyliu.github.io/catalog.html#docling) · [选汇报模板](https://rcfansjohnnyliu.github.io/catalog.html#office/templates) |
-| [软件开发](https://rcfansjohnnyliu.github.io/catalog.html#dev) | [排查报错](https://rcfansjohnnyliu.github.io/catalog.html#dev/quality) · [检查发布流程](https://rcfansjohnnyliu.github.io/catalog.html#dev/ship) |
-| [资料与 AI 工具](https://rcfansjohnnyliu.github.io/catalog.html#tools) | [核对来源](https://rcfansjohnnyliu.github.io/catalog.html#tools/web-search) · [制作自己的技能](https://rcfansjohnnyliu.github.io/catalog.html#tools/author) |
+这里有我自建的 **26 项技能**、二次开发的 **6 项扩展**，以及 **151 份第三方工具指南**。技能可以放进 Codex、Claude Code 等助手的项目目录。第三方指南提供使用方法和原工具入口，实际操作仍需要对应软件或服务。
 
-## 只装一个技能
+[浏览个人作品](docs/portfolio.md)　·　[搜索全部 183 项](https://rcfansjohnnyliu.github.io/catalog.html)　·　[安装与试用](docs/start.md)　·　[English](https://rcfansjohnnyliu.github.io/workflows-en.html)
 
-1. 选择领域和任务，或直接搜索“孔距”“电机”“查价格”。点任务名称能查看要准备的资料、使用示例和工具依赖。
-2. 点击 **下载技能**，将 ZIP 中的同名文件夹解压到项目的 `.agents/skills/` 目录。已有同名文件时先核对版本。
-3. 在 Codex 中重新打开项目，输入 `$` 和技能名。附上相关材料，把示例里的参数换成自己的。
+## 先看四个例子
 
-**下载指南** 提供可以单独载入的中文任务步骤和示例。原工具、账号和第三方服务需另外获取，详情页保留了已核实的上游入口。第三方插件和系统功能随宿主环境而异。
+点图可以打开个人主页上的交互演示，点标题可以留在 GitHub 查看步骤和示例数据。
 
-## 看一个能复现的例子
+| [机械设计 · 改板宽，孔距怎么变？](.agents/skills/parametric-part-design/README.md) | [机器人 · 加重后电机会过载吗？](.agents/skills/joint-actuator-sizing/README.md) |
+| --- | --- |
+| [![机械设计 · 改板宽，孔距怎么变？](docs/media/cad.png)](https://rcfansjohnnyliu.github.io/workflows.html#example-cad) | [![机器人 · 加重后电机会过载吗？](docs/media/robot.png)](https://rcfansjohnnyliu.github.io/workflows.html#example-robot) |
 
-[试调安装板尺寸或电机减速比](https://rcfansjohnnyliu.github.io/skills.html#workbench) · [浏览关节选型代码](.agents/skills/joint-actuator-sizing) · [配置 CAD 运行环境](README_M2.md)
+| [PCB · 两条线挨得太近了吗？](guides/pcb/guide-kicad/README.md) | [科研 · 两次实验可以直接比吗？](.agents/skills/robot-reproduction-review/README.md) |
+| --- | --- |
+| [![PCB · 两条线挨得太近了吗？](docs/media/pcb.png)](https://rcfansjohnnyliu.github.io/workflows.html#example-pcb) | [![科研 · 两次实验可以直接比吗？](docs/media/research.png)](https://rcfansjohnnyliu.github.io/workflows.html#example-research) |
 
-在仓库根目录运行下面的离线检查。它读取随附的合成工况，返回两个转速下的扭矩余量。第二点的连续余量约为 0.059 N·m，温升尚未验证。
+## 按手头的任务找技能
 
-```sh
-python -B .agents/skills/joint-actuator-sizing/scripts/check.py .agents/skills/joint-actuator-sizing/references/example.json
-```
+| 分类 | 适合的任务 | 数量 |
+| --- | --- | ---: |
+| [机械与 CAD](docs/mechanical.md) | 估算照片里的孔距、建参数化零件、检查装配与交付文件 | 24 |
+| [PCB 与电子](docs/pcb.md) | 查数据手册、核对封装和贴片清单、检查走线间距 | 17 |
+| [机器人与控制](docs/robot.md) | 算电机余量、排查消息延迟、对照仿真与实机动作 | 16 |
+| [科研与论文](docs/research.md) | 检索文献、设计对照、核对论文数字、准备审稿回复 | 36 |
+| [写作与设计](docs/create.md) | 把故事改成试读稿、制作海报、设计可操作页面 | 14 |
+| [文档与办公](docs/office.md) | 提取 PDF 表格、制作工作簿、整理报告与团队资料 | 34 |
+| [软件开发](docs/dev.md) | 梳理需求、复现故障、检查代码与发布流程 | 30 |
+| [资料与 AI 工具](docs/tools.md) | 追溯资料出处、比较插件、把重复工作做成新技能 | 12 |
 
-## 来源与范围
+## 第一次使用
 
-[技能目录](.agents/skills) 收录 26 项自建工作流和 6 项从 codex-engineering 扩展中单独整理的专题。[任务指南](guides) 收录 151 项工具的独立中文使用指南。原工具归各自作者或提供方，使用时请查阅各自的许可和运行要求。机器人选题参考 [LocoWiki](https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff)。
+1. 打开一项技能的图文说明，先看准备材料和结果示例。
+2. 从单项下载页获取 ZIP。解压后按[助手安装说明](docs/start.md)放好整个文件夹。
+3. 重新打开项目，选择该技能，把示例请求里的参数换成你的数据。
 
-[浏览完整清单](DIRECTORY.md) · [下载离线目录](https://raw.githubusercontent.com/rcfansjohnnyliu/skills/main/gallery.html) · [下载本仓库 ZIP](https://github.com/rcfansjohnnyliu/skills/archive/refs/heads/main.zip)
+想在本机先跑一次？[关节电机选型](.agents/skills/joint-actuator-sizing/README.md)附带合成数据和 Python 脚本。建模任务另有 [CAD Engineering Agent](README_M2.md)，可以先验证随附的零件和装配。
+
+## 目录与下载
+
+[完整清单](DIRECTORY.md) · [离线目录](https://raw.githubusercontent.com/rcfansjohnnyliu/skills/main/gallery.html) · [整个仓库 ZIP](https://github.com/rcfansjohnnyliu/skills/archive/refs/heads/main.zip) · [个人主页](https://rcfansjohnnyliu.github.io/)
+
+技能源文件在 [.agents/skills](.agents/skills/)，独立的中文任务指南在 [guides](guides/)。机器人选题参考 [LocoWiki](https://github.com/LocoWiki/LocoWiki/tree/646fad790c1a9e5990bd6a8ae722c7370ec9feff)。各项第三方工具保留原作者或提供方信息，使用时请查阅对应许可。
